@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 Frameworks Front-end
+# Frameworks Front-end
 
 **Repositório da disciplina de Frameworks Front-end — SENAI**
 
@@ -14,11 +14,11 @@ Materiais de aula · Anotações · Atividades · Projetos
 
 ---
 
-## ✨ Sobre o repositório
+## Sobre o repositório
 
-Este repositório é o **hub central** da disciplina. Aqui você encontra tudo organizado por aula: PDFs, anotações de estudo e links para as entregas.
+Este repositório é o hub central da disciplina. Aqui você encontra tudo organizado por aula: PDFs, anotações de estudo e links para as entregas.
 
-| 📚 O que tem aqui | 🧭 Para que serve |
+| O que tem aqui | Para que serve |
 |---|---|
 | Materiais em PDF | Consultar o conteúdo original apresentado em aula |
 | Anotações em Markdown | Revisar conceitos, comandos e pontos-chave |
@@ -27,34 +27,34 @@ Este repositório é o **hub central** da disciplina. Aqui você encontra tudo o
 
 ---
 
-## 🗺️ Navegação rápida
+## Navegação rápida
 
-- [📖 Aulas e materiais](#-aulas-e-materiais)
-- [🚀 Projetos e atividades](#-projetos-e-atividades)
-- [🗂️ Estrutura do repositório](#️-estrutura-do-repositório)
-- [🧠 Como estudar por aqui](#-como-estudar-por-aqui)
-- [📊 Avaliação da disciplina](#-avaliação-da-disciplina)
-- [📌 Convenções](#-convenções)
+- [Aulas e materiais](#aulas-e-materiais)
+- [Projetos e atividades](#projetos-e-atividades)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Como estudar por aqui](#como-estudar-por-aqui)
+- [Avaliação da disciplina](#avaliação-da-disciplina)
+- [Convenções](#convenções)
 
 ---
 
-## 📖 Aulas e materiais
+## Aulas e materiais
 
 | Aula | Tema | Foco principal | Material | Anotações |
 |:---:|---|---|:---:|:---:|
-| **01** | Apresentação e contextualização | Front-end, UX, metodologia e avaliação | [📄 PDF](aulas/aula-01-apresentacao-e-contextualizacao/material-aula-01.pdf) | [📝 Abrir](aulas/aula-01-apresentacao-e-contextualizacao/anotacoes.md) |
-| **02** | Configuração do ambiente | Git, GitHub, VS Code, Node.js, npm e deploy | [📄 PDF](aulas/aula-02-configuracao-do-ambiente/material-aula-02.pdf) | [📝 Abrir](aulas/aula-02-configuracao-do-ambiente/anotacoes.md) |
-| **03** | Projetos com frameworks | React, Angular, Vue, Next.js e componentização | [📄 PDF](aulas/aula-03-projetos-com-frameworks/material-aula-03.pdf) | [📝 Abrir](aulas/aula-03-projetos-com-frameworks/anotacoes.md) |
-| **04** | Consumo de APIs | REST, HTTP, JSON, Express e integração | [📄 PDF](aulas/aula-04-consumo-de-apis/material-aula-04.pdf) | [📝 Abrir](aulas/aula-04-consumo-de-apis/anotacoes.md) |
-| **05** | Criando APIs para o front-end | CRUD, Express, CORS, Render e Postman | [📄 PDF](aulas/aula-05-criando-apis-para-o-front-end/material-aula-05.pdf) | [📝 Abrir](aulas/aula-05-criando-apis-para-o-front-end/anotacoes.md) |
-| **06** | Gestão de projetos front-end | Requisitos, backlog, Scrum, Kanban e DoD | [📄 PDF](aulas/aula-06-gestao-de-projetos-front-end/material-aula-06.pdf) | [📝 Abrir](aulas/aula-06-gestao-de-projetos-front-end/anotacoes.md) |
-| **07** | Frameworks CSS | Box Model, Flexbox, responsividade e Tailwind | [📄 PDF](aulas/aula-07-frameworks-css/material-aula-07.pdf) | [📝 Abrir](aulas/aula-07-frameworks-css/anotacoes.md) |
-| **08** | Projeto React | JSX, componentes, props, Virtual DOM e listas | [📄 PDF](aulas/aula-08-projeto-react/material-aula-08.pdf) | [📝 Abrir](aulas/aula-08-projeto-react/anotacoes.md) |
-| **09** | Projeto React 02 | `useState`, `useEffect`, formulários e rotas | [📄 PDF](aulas/aula-09-projeto-react-02/material-aula-09.pdf) | [📝 Abrir](aulas/aula-09-projeto-react-02/anotacoes.md) |
+| **01** | Apresentação e contextualização | Front-end, UX, metodologia e avaliação | [PDF](aulas/aula-01-apresentacao-e-contextualizacao/material-aula-01.pdf) | [Abrir](aulas/aula-01-apresentacao-e-contextualizacao/anotacoes.md) |
+| **02** | Configuração do ambiente | Git, GitHub, VS Code, Node.js, npm e deploy | [PDF](aulas/aula-02-configuracao-do-ambiente/material-aula-02.pdf) | [Abrir](aulas/aula-02-configuracao-do-ambiente/anotacoes.md) |
+| **03** | Projetos com frameworks | React, Angular, Vue, Next.js e componentização | [PDF](aulas/aula-03-projetos-com-frameworks/material-aula-03.pdf) | [Abrir](aulas/aula-03-projetos-com-frameworks/anotacoes.md) |
+| **04** | Consumo de APIs | REST, HTTP, JSON, Express e integração | [PDF](aulas/aula-04-consumo-de-apis/material-aula-04.pdf) | [Abrir](aulas/aula-04-consumo-de-apis/anotacoes.md) |
+| **05** | Criando APIs para o front-end | CRUD, Express, CORS, Render e Postman | [PDF](aulas/aula-05-criando-apis-para-o-front-end/material-aula-05.pdf) | [Abrir](aulas/aula-05-criando-apis-para-o-front-end/anotacoes.md) |
+| **06** | Gestão de projetos front-end | Requisitos, backlog, Scrum, Kanban e DoD | [PDF](aulas/aula-06-gestao-de-projetos-front-end/material-aula-06.pdf) | [Abrir](aulas/aula-06-gestao-de-projetos-front-end/anotacoes.md) |
+| **07** | Frameworks CSS | Box Model, Flexbox, responsividade e Tailwind | [PDF](aulas/aula-07-frameworks-css/material-aula-07.pdf) | [Abrir](aulas/aula-07-frameworks-css/anotacoes.md) |
+| **08** | Projeto React | JSX, componentes, props, Virtual DOM e listas | [PDF](aulas/aula-08-projeto-react/material-aula-08.pdf) | [Abrir](aulas/aula-08-projeto-react/anotacoes.md) |
+| **09** | Projeto React 02 | `useState`, `useEffect`, formulários e rotas | [PDF](aulas/aula-09-projeto-react-02/material-aula-09.pdf) | [Abrir](aulas/aula-09-projeto-react-02/anotacoes.md) |
 
 ---
 
-## 🚀 Projetos e atividades
+## Projetos e atividades
 
 > Cada projeto/atividade possui seu próprio repositório e deploy. Este repo mantém o registro acadêmico e os materiais da disciplina.
 
@@ -77,12 +77,12 @@ Este repositório é o **hub central** da disciplina. Aqui você encontra tudo o
 
 ---
 
-## 🗂️ Estrutura do repositório
+## Estrutura do repositório
 
 ```text
 senai_framework_frontend/
-├── 📄 README.md
-├── 📁 aulas/
+├── README.md
+├── aulas/
 │   ├── aula-01-apresentacao-e-contextualizacao/
 │   │   ├── anotacoes.md
 │   │   └── material-aula-01.pdf
@@ -94,26 +94,26 @@ senai_framework_frontend/
 │   ├── aula-07-frameworks-css/
 │   ├── aula-08-projeto-react/
 │   └── aula-09-projeto-react-02/
-└── 📁 modelos/
+└── modelos/
     └── anotacoes.md
 ```
 
 ---
 
-## 🧠 Como estudar por aqui
+## Como estudar por aqui
 
 ```text
-1. Escolha a aula  ──▶  2. Abra o PDF  ──▶  3. Leia as anotações  ──▶  4. Veja a entrega
+1. Escolha a aula  ->  2. Abra o PDF  ->  3. Leia as anotações  ->  4. Veja a entrega
 ```
 
-1. **Escolha a aula** no índice de [Aulas e materiais](#-aulas-e-materiais).
+1. **Escolha a aula** no índice de [Aulas e materiais](#aulas-e-materiais).
 2. **Abra o PDF** para consultar o material original.
 3. **Leia as anotações** para revisar conceitos, exemplos e comandos.
 4. **Consulte a tabela de projetos** para localizar repositório e deploy da entrega.
 
 ---
 
-## 📊 Avaliação da disciplina
+## Avaliação da disciplina
 
 | Critério | Peso | Detalhes |
 |---|:---:|---|
@@ -123,7 +123,7 @@ senai_framework_frontend/
 
 ---
 
-## 📌 Convenções
+## Convenções
 
 - Materiais originais das aulas **não devem ser alterados**.
 - Anotações devem ser claras, objetivas e fáceis de revisar.
