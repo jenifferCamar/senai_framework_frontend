@@ -1,120 +1,203 @@
-﻿# Aula 09 — Projeto React 02
+# Aula 09 — Projeto React 02
 
 [← Voltar ao índice](../../README.md) · [Abrir material da aula](material-aula-09.pdf)
 
-> Material de apoio: continuidade do estudo de React com foco em estado, eventos, hooks (`useState` e `useEffect`), formulários/controlados e integração com dados (listas dinâmicas e/ou consumo de API).
->
-> - Conceitos: https://github.com/deivisontakatu/aula-react
-> - Exemplo base: https://github.com/deivisontakatu/projeto-react
-> - Aplicação de exemplo: https://projeto-react-five-swart.vercel.app/
+## Objetivos da aula
 
-## Objetivos
-- Revisar componentes, props e composição de interface.
-- Gerenciar estado local com `useState`.
-- Tratar eventos do usuário (cliques, inputs, submit).
-- Trabalhar com formulários controlados.
-- Aplicar efeitos colaterais com `useEffect` (carregamento inicial, sincronização, timers ou requisições).
-- Consumir e exibir dados dinâmicos mantendo boas práticas de renderização (listas com `key`, estados de carregamento/erro quando aplicável).
+- Gerenciar estado com `useState`.
+- Trabalhar com formulários e campos controlados.
+- Usar `useEffect` para sincronização com sistemas externos.
+- Consumir APIs e organizar navegação com React Router.
 
-## Conceitos principais
+## Resumo
 
-### Estado com `useState`
-- Guarda dados que mudam ao longo do tempo e disparam nova renderização.
-- Atualizações devem ser feitas pela função `setEstado` (evitar mutação direta).
-- Para atualizações baseadas no valor anterior, preferir `setEstado(prev => ...)`.
+A aula dá continuidade ao React, abordando estado, eventos, formulários controlados, efeitos colaterais, consumo de APIs e roteamento com React Router. A atividade pede uma aplicação integrando esses conceitos.
+
+## Links complementares
+
+- Conceitos: https://github.com/deivisontakatu/aula-react
+- Exemplo: https://github.com/deivisontakatu/projeto-react
+- Aplicação: https://projeto-react-five-swart.vercel.app/
+
+## State e useState
+
+**State** é informação que o componente guarda e que pode mudar durante o uso. Quando o estado muda, o React renderiza novamente o componente.
+
+### Por que variável comum não basta?
+
+Variáveis comuns não disparam nova renderização e são recriadas a cada execução do componente.
+
+### useState
+
+Hook que permite guardar informações mutáveis. Retorna `[valor, setValor]`.
 
 ```jsx
 import { useState } from "react";
 
 function Contador() {
-  const [valor, setValor] = useState(0);
-  return <button onClick={() => setValor((v) => v + 1)}>{valor}</button>;
-}
-```
-
-### Eventos e formulários controlados
-- Handlers como `onClick`, `onChange` e `onSubmit`.
-- Inputs controlados: `value` ligado ao estado e `onChange` atualizando o estado.
-- `event.preventDefault()` em formulários para evitar recarregamento da página.
-
-```jsx
-function FormNome({ onSalvar }) {
-  const [nome, setNome] = useState("");
-  function handleSubmit(e) {
-    e.preventDefault();
-    onSalvar(nome);
-    setNome("");
-  }
+  const [contador, setContador] = useState(0);
   return (
-    <form onSubmit={handleSubmit}>
-      <input value={nome} onChange={(e) => setNome(e.target.value)} />
-      <button type="submit">Salvar</button>
-    </form>
+    <section>
+      <p>Valor: {contador}</p>
+      <button onClick={() => setContador(contador + 1)}>Incrementar</button>
+    </section>
   );
 }
 ```
 
-### Efeitos com `useEffect`
-- Executa código após a renderização para sincronizar com sistemas externos (API, storage, timers).
-- Array de dependências controla quando o efeito roda: `[]` (montagem), `[dep]` (quando `dep` muda), sem array (a cada render — evitar).
-- Retornar função de limpeza para cancelar timers/listeners quando necessário.
+## Formulários
+
+Formulários permitem que o usuário informe dados para a aplicação. Em React, usam campos HTML, eventos e estado.
+
+### Campos controlados
+
+O valor do campo é controlado pelo estado do React.
 
 ```jsx
-import { useEffect, useState } from "react";
+const [nome, setNome] = useState("");
 
-function ListaDados() {
-  const [itens, setItens] = useState([]);
-  useEffect(() => {
-    fetch("/api/itens").then((r) => r.json()).then(setItens);
-  }, []);
-  return <ul>{itens.map((i) => <li key={i.id}>{i.nome}</li>)}</ul>;
-}
+<input
+  value={nome}
+  onChange={(e) => setNome(e.target.value)}
+/>
 ```
 
-### Boas práticas
-- Manter estado no componente mais adequado e elevar estado quando irmãos precisam compartilhar dados.
-- Componentes pequenos e reutilizáveis; props claras.
-- Chaves estáveis em listas (`id`).
-- Tratar estados de carregamento, vazio e erro na UI quando houver requisições.
+- `onChange` detecta digitação.
+- `e.target.value` obtém o texto.
+- `setNome(...)` atualiza o estado.
 
-## Atividade — Projeto React 02
+### Envio do formulário
 
-**Repositório sugerido:** `atividade-projeto-react-02` (público no GitHub)  
-**Deploy sugerido:** Vercel
+```jsx
+function enviar(e) {
+  e.preventDefault();
+  alert("Enviado com sucesso!");
+}
 
-### O que deve ser feito
-Desenvolver uma aplicação React que dê continuidade ao Projeto React 01, aplicando os conceitos da Aula 09:
+<form onSubmit={enviar}>
+  <button type="submit">Enviar</button>
+</form>
+```
 
-- [ ] Criar/estruturar projeto com Vite + React.
-- [ ] Usar componentes funcionais e JSX.
-- [ ] Gerenciar dados dinâmicos com `useState`.
-- [ ] Implementar interações com eventos (`onClick`, `onChange`, `onSubmit` ou equivalentes).
-- [ ] Utilizar `useEffect` para efeito colateral relevante (ex.: carregar dados de API/mock, persistir no `localStorage`, ou sincronização inicial).
-- [ ] Renderizar coleções com `map()` e `key` estável.
-- [ ] Aplicar renderização condicional (loading/vazio/erro, filtros, estados de UI, etc.).
-- [ ] Manter estilização e responsividade básica.
-- [ ] README com descrição, funcionalidades, conceitos aplicados, como executar e links (deploy + repositório).
+`preventDefault()` impede o recarregamento automático da página.
 
-### Sugestões de tema
-- Evolução da estante de livros (cadastro/edição com formulário controlado + persistência em `localStorage` via `useEffect`).
-- Lista de tarefas com filtros e contador.
-- Catálogo consumindo API pública com busca e estados de carregamento/erro.
+## useEffect
 
-### Entregáveis
-- [ ] Repositório público no GitHub com código versionado.
-- [ ] README completo.
-- [ ] Deploy publicado (Vercel).
-- [ ] Link do repositório e do deploy registrados no README da disciplina.
+Efeitos permitem executar ações fora da renderização, sincronizando com sistemas externos: título da aba, timers, eventos, APIs etc.
+
+```jsx
+useEffect(() => {
+  document.title = "Aula React";
+}, []);
+```
+
+- **Função de efeito:** executada após renderização conforme dependências.
+- **Array de dependências:** controla quando o efeito roda. `[]` executa na montagem; `[dep]` quando `dep` muda.
+- **Limpeza:** retornar função para liberar recursos (listeners, timers, assinaturas).
+
+```jsx
+useEffect(() => {
+  window.addEventListener("resize", atualizar);
+  return () => {
+    window.removeEventListener("resize", atualizar);
+  };
+}, []);
+```
+
+## Consumo de APIs
+
+APIs permitem comunicação entre sistemas. No front-end, `fetch()` realiza requisições HTTP.
+
+```jsx
+useEffect(() => {
+  async function carregar() {
+    try {
+      const resposta = await fetch("/api/itens");
+      if (!resposta.ok) throw new Error("Erro HTTP");
+      const dados = await resposta.json();
+      setItens(dados);
+    } catch (erro) {
+      setErro(erro.message);
+    }
+  }
+  carregar();
+}, []);
+```
+
+### Envio com POST
+
+```js
+await fetch("/api/notes", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ titulo, texto }),
+});
+```
+
+Boas práticas: tratar erros de rede, verificar status HTTP e representar estados de carregamento/erro/vazio.
+
+## React Router
+
+Biblioteca para organizar navegação em aplicações React, associando URLs a componentes sem recarregar todo o documento.
+
+### Conceitos
+
+- **Rota:** regra que associa caminho a interface.
+- **URL:** endereço da página atual.
+- **Link:** navegação entre rotas.
+- **Parâmetro:** parte variável do caminho (`/conceitos/:id`).
+- **Rota aninhada:** rota dentro de estrutura pai.
+
+### Configuração básica
+
+```jsx
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+<BrowserRouter>
+  <nav>
+    <Link to="/">Início</Link>
+    <Link to="/sobre">Sobre</Link>
+  </nav>
+  <Routes>
+    <Route path="/" element={<Inicio />} />
+    <Route path="/sobre" element={<Sobre />} />
+  </Routes>
+</BrowserRouter>
+```
+
+### Parâmetros de rota
+
+```jsx
+import { useParams } from "react-router-dom";
+
+const { id } = useParams();
+```
+
+## Atividade
+
+Desenvolver uma aplicação React que utilize todos os conceitos estudados nesta aula: State e `useState`, Formulários, `useEffect`, Consumo de APIs e React Router.
+
+Entregas:
+
+- Repositório público no GitHub.
+- README com descrição, funcionalidades e conceitos utilizados.
+- Deploy (Vercel).
 
 ## Checklist de revisão
-- [ ] Estado atualizado corretamente (sem mutação direta).
-- [ ] `useEffect` com dependências corretas e sem loops.
-- [ ] Formulários controlados funcionando.
-- [ ] Listas com `key` única.
-- [ ] Interface responde às ações do usuário.
+
+- [ ] Uso `useState` sem mutação direta.
+- [ ] Formulários são controlados e usam `preventDefault`.
+- [ ] `useEffect` tem dependências corretas e limpeza quando necessário.
+- [ ] Requisições tratam loading/erro/sucesso.
+- [ ] Rotas estão configuradas com React Router.
 
 ## Referências
-- [React — useState](https://react.dev/reference/react/useState)
-- [React — useEffect](https://react.dev/reference/react/useEffect)
-- [React — Responding to Events](https://react.dev/learn/responding-to-events)
-- [Vite](https://vitejs.dev/)
+
+- SOUZA, Natan. *Bootstrap 4*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP...* Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.

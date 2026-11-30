@@ -1,192 +1,170 @@
 # Aula 05 — Criando APIs para o front-end
 
-[← Voltar ao índice](../../README.md)
+[← Voltar ao índice](../../README.md) · [Abrir material da aula](material-aula-05.pdf)
 
-> Material de apoio: criação, publicação e consumo de APIs REST no front-end.
->
-> [Abrir material da aula](material-aula-05.pdf)
+## Objetivos da aula
 
-## Objetivos
+- Revisar conceitos de API, HTTP, endpoint e JSON.
+- Criar uma API REST com Express aplicando CRUD.
+- Publicar backend no Render e conectar com front-end.
+- Documentar e testar APIs com Postman.
 
-- Entender a função de uma API na comunicação entre sistemas.
-- Diferenciar API, protocolo HTTP, endpoint e web service.
-- Criar uma API REST simples com Node.js e Express.
-- Configurar CORS e receber requisições do navegador.
-- Publicar a API no Render e consumi-la em uma aplicação front-end.
+## Resumo
 
-## API e web service
+A aula evolui da API simples para uma API CRUD de notas com Express.js, armazenamento em arquivo JSON, rotas REST, deploy no Render e consumo por front-end React. Também aborda documentação/testes de API com Postman.
 
-Uma **API** (Application Programming Interface) define regras, rotinas e formatos para que diferentes componentes de software se comuniquem. Ela separa a interface visual da lógica que processa e fornece os dados.
-
-Um **web service** é um serviço acessível pela web, normalmente por HTTP ou HTTPS, que permite a comunicação padronizada entre sistemas desenvolvidos com tecnologias diferentes.
-
-## REST e HTTP
-
-REST (Representational State Transfer) é um estilo arquitetural usado em sistemas distribuídos. Seus princípios principais são:
-
-- separação entre cliente e servidor;
-- comunicação sem estado entre requisições;
-- recursos identificados por URIs;
-- uso dos métodos HTTP;
-- troca de representações, como JSON.
+## Revisão: conceitos base
 
 ### Métodos HTTP
 
-| Método | Finalidade |
-| --- | --- |
-| `GET` | Consultar informações. |
-| `POST` | Criar um novo recurso. |
-| `PUT` | Substituir completamente um recurso. |
-| `PATCH` | Atualizar parte de um recurso. |
-| `DELETE` | Remover um recurso. |
+| Método | Finalidade | Característica |
+| --- | --- | --- |
+| `GET` | Recuperar informações | Seguro, idempotente |
+| `POST` | Criar novo recurso | Não idempotente |
+| `PUT` | Substituir completamente recurso | Atualização completa |
+| `PATCH` | Atualizar parcialmente recurso | Atualização parcial |
+| `DELETE` | Remover recurso | Idempotente |
 
-Uma requisição combina método, URL, cabeçalhos e, quando necessário, um corpo com dados. O servidor devolve uma resposta com status, cabeçalhos e conteúdo.
+### Endpoint
 
-## Endpoint e JSON
+URL específica que fornece acesso a recurso/funcionalidade da API. Ex.: `GET /usuarios`, `POST /usuarios`.
 
-Um **endpoint** é uma URL específica que oferece acesso a um recurso ou funcionalidade da API. Exemplos:
+### JSON
 
-```text
-GET /usuarios
-POST /usuarios
-GET /usuarios/42
-DELETE /usuarios/42
-```
+Formato leve de troca de dados baseado em objetos (nome/valor) e arrays (listas ordenadas).
 
-**JSON** (JavaScript Object Notation) é um formato leve para troca de dados. Ele representa objetos com pares nome/valor e listas com arrays:
+### Backend e web service
 
-```json
-{
-  "nome": "Ana",
-  "ativo": true,
-  "interesses": ["web", "javascript"]
-}
-```
+- **Servidor backend:** processa requisições, gerencia dados e fornece respostas; armazena/recupera dados, executa regras de negócio e fornece APIs.
+- **Web service:** serviço acessível via HTTP/HTTPS para comunicação padronizada entre sistemas heterogêneos.
 
-## Fluxo de uma requisição
+## Criando uma API REST com Express
 
-1. A pessoa interage com a interface.
-2. O front-end envia uma requisição HTTP.
-3. O servidor identifica a rota e o método.
-4. A aplicação executa a regra de negócio e acessa dados ou serviços.
-5. O servidor retorna uma resposta, normalmente em JSON.
-6. O front-end trata o resultado e atualiza a tela.
-
-```text
-Pessoa → Front-end → HTTP → API → dados
-Pessoa ← interface atualizada ← JSON ← resposta
-```
-
-## Express e CORS
-
-**Express** é um framework minimalista para Node.js que facilita a criação de servidores, rotas e middlewares. Ele reduz o código necessário em comparação com o módulo `http` nativo do Node.js.
-
-**CORS** (Cross-Origin Resource Sharing) é um mecanismo de segurança do navegador que controla chamadas entre origens diferentes. Ele precisa ser configurado quando o front-end e a API estão em domínios ou portas distintos.
-
-### Preparação do projeto
+### Preparação
 
 ```bash
-mkdir minha-api
-cd minha-api
-npm init -y
-npm install express cors
+npm install express
+npm install cors express
 ```
-
-### API de data e hora
-
-Crie o arquivo `api.js`:
 
 ```js
 const express = require("express");
 const cors = require("cors");
-
 const app = express();
-const port = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
-app.get("/data-hora", (request, response) => {
-  response.json({
-    dataHora: new Date().toISOString()
-  });
+app.get("/data-hora", (req, res) => {
+  res.json({ dataHora: new Date().toISOString() });
 });
 
-app.listen(port, () => {
-  console.log(`API executando na porta ${port}`);
-});
+app.listen(process.env.PORT || 3000);
 ```
 
-Execute localmente:
+- **CORS:** controla acesso entre domínios diferentes no navegador.
+- **Express:** simplifica rotas, middlewares e criação de APIs/servidores.
 
-```bash
-node api.js
-```
+## Projeto: API de notas (CRUD)
 
-Teste o endpoint em `http://localhost:3000/data-hora`.
+A evolução do projeto transforma a API de data/hora em uma aplicação de notas com CRUD (Create, Read, Update, Delete), usando JSON como armazenamento e `server.js` com Express.
 
-## Consumo no front-end
+### Rotas CRUD
 
-O front-end pode usar `fetch` para consultar a API:
+| Operação | Método | Rota | Descrição |
+| --- | --- | --- | --- |
+| Listar | `GET` | `/api/notes` | Retorna todas as notas |
+| Criar | `POST` | `/api/notes` | Cria nota (exige `titulo` e `texto`) |
+| Obter por ID | `GET` | `/api/notes/:id` | Retorna nota específica |
+| Atualizar | `PUT` | `/api/notes/:id` | Atualiza nota (exige `titulo` e `texto`) |
+| Excluir | `DELETE` | `/api/notes/:id` | Remove nota; retorna 204 |
 
-```js
-async function carregarDataHora() {
-  const resposta = await fetch("URL_DA_API/data-hora");
+### Passos de implementação
 
-  if (!resposta.ok) {
-    throw new Error("Não foi possível consultar a API");
+1. Criar pasta `projeto-notas` e abrir no VS Code.
+2. Instalar dependências: `npm install express`, `npm install body-parser`.
+3. Criar `server.js` com rotas CRUD.
+4. Criar `data.json` com notas iniciais.
+5. Executar: `node server.js`.
+6. Criar front-end React consumindo a API.
+7. Publicar back-end no Render.
+8. Substituir URL local pela URL do Render no React.
+9. Publicar front-end na Vercel.
+
+### Exemplo de `data.json`
+
+```json
+[
+  {
+    "id": "1",
+    "titulo": "Lembretes",
+    "texto": "Comprar leite e pão",
+    "criadoEm": "2026-04-28T10:00:00Z"
   }
-
-  const dados = await resposta.json();
-  document.querySelector("#data-hora").textContent = dados.dataHora;
-}
-
-carregarDataHora();
+]
 ```
 
-A interface deve prever os estados de carregamento, sucesso e erro. Também é importante substituir a URL local pela URL pública da API quando o projeto for publicado.
+## Deploy no Render
 
-## Publicação no Render
+1. Commit do projeto no GitHub.
+2. Criar conta no [Render](https://dashboard.render.com/).
+3. Criar Web Service conectado ao repositório.
+4. Build Command: `node` / Start Command: `node api.js` (ou `node server.js`, conforme projeto).
+5. Testar URL `*.onrender.com`.
 
-Fluxo básico:
+## Documentando uma API com Postman
 
-1. Enviar a API para um repositório no GitHub.
-2. Criar um **Web Service** no Render.
-3. Conectar o repositório do GitHub.
-4. Configurar a instalação das dependências.
-5. Usar `node api.js` como comando de início.
-6. Fazer o deploy e testar a URL `onrender.com`.
-7. Configurar a URL pública no front-end.
+APIs devem ter documentação técnica descrevendo endpoints, métodos HTTP, parâmetros, formatos de resposta e exemplos.
 
-O Render oferece integração com Git, deploy automático, SSL e recursos adequados para APIs e microsserviços pequenos.
+**Postman:** ferramenta para criar, testar, documentar e monitorar requisições HTTP.
+
+- Coleções de requisições para organização e compartilhamento.
+- Variáveis de ambiente, scripts pré-request e testes automatizados.
+- Documentação automática e integração CI/CD com Newman.
+- Recursos avançados: Mock Servers, monitoramento, GraphQL, WebSockets, OAuth 2.0.
 
 ## Atividades
 
-> A atividade de "10 APIs" ( Consumo de APIs) e a "API de data e hora" são da Aula 04. Esta aula dedica-se à criação de uma API CRUD.
+### Atividade 01 — Atualização do repositório
 
-### Atividade 01 — Projeto CRUD com Express, Postman e Render
+- Atualizar o repositório da disciplina com arquivos e alterações finais.
+- Verificar envio correto e enviar link pelo formulário indicado na aula.
 
-1. Criar uma API Express com rotas que implementam as quatro operações de CRUD (Create, Read, Update, Delete).
-2. Fazer o deploy do back-end no Render.
-3. Construir um front-end que consome as rotas do CRUD.
-4. Criar uma coleção no Postman documentando as quatro operações CRUD, definindo parâmetros e descrições sobre códigos de resposta.
-5. Organizar tudo em um documento contendo prints do código, da aplicação em funcionamento, o link do repositório no GitHub, o deploy na Vercel e o link da coleção do Postman.
-6. Enviar o documento na plataforma CANVA.
+### Atividade 02 — CRUD com Express, Render, React e Postman
 
-## Checklist
+1. Realizar deploy do back-end no Render.
+2. Construir front-end que consuma as rotas CRUD (criar, visualizar, editar, excluir notas).
+3. Organizar documento com prints do código, aplicação funcionando, link do GitHub e deploy na Vercel.
+4. Criar coleção no Postman documentando as quatro operações CRUD, com parâmetros e códigos de resposta.
+5. Enviar documento/plataforma conforme orientação do professor (Canva).
 
-- [ ] Consigo associar métodos HTTP (`POST`, `GET`, `PUT`/`PATCH`, `DELETE`) às operações CRUD.
-- [ ] Crio rotas Express para Create, Read, Update e Delete.
-- [ ] Configuro CORS para receber requisições do navegador.
-- [ ] Publico a API no Render com health check.
-- [ ] O front-end consome todas as rotas CRUD e trata carregamento, sucesso e erro.
-- [ ] Crio uma coleção Postman com as quatro operações e descrições de códigos de resposta.
-- [ ] Organizo prints, links de repositório, deploy na Vercel e coleção Postman em um documento no Canva.
+**Referências de exemplo:**
 
-## Perguntas para estudar
+- https://github.com/deivisontakatu/exemplo-api-backend
+- https://github.com/deivisontakatu/exemplo-api-frontend
 
-1. Como `POST`, `GET`, `PUT` e `DELETE` se relacionam com as operações CRUD?
-2. Qual é a diferença entre `PUT` e `PATCH` na atualização de um recurso?
-3. Por que CORS precisa ser configurado quando o front-end e a API estão em domínios diferentes?
-4. Como o Render participa da publicação de uma API Express?
-5. Por que manter API e front-end em repositórios separados é uma boa prática?
+## Questões para refletir
+
+- Quais são os riscos de segurança desse projeto e como mitigá-los?
+- Usar arquivo JSON (`data.json`) é boa prática em produção? Vantagens e desvantagens.
+- Quais limitações um servidor baseado em JSON teria com 10.000 registros?
+- Por que concentrar tudo em `server.js` é problemático e como organizar melhor?
+
+## Checklist de revisão
+
+- [ ] Entendo CRUD e métodos HTTP correspondentes.
+- [ ] Consigo criar rotas Express com CORS e JSON.
+- [ ] Sei publicar API no Render e conectar ao front-end.
+- [ ] Sei documentar endpoints no Postman.
+- [ ] Entendo limitações de persistência em arquivo JSON.
+
+## Referências
+
+- SOUZA, Natan. *Bootstrap 4*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP...* Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.

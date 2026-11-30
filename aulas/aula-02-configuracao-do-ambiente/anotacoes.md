@@ -4,182 +4,185 @@
 
 ## Objetivos da aula
 
-- Entender versionamento e diferenciá-lo de backup.
-- Aplicar versionamento semântico.
-- Preparar Git, VS Code, Node.js e npm.
-- Reconhecer a estrutura inicial de um projeto React.
-- Versionar no GitHub e publicar uma aplicação na Vercel.
+- Entender versionamento, versionamento semântico e Git.
+- Configurar ferramentas do ambiente: Git, VS Code, Node.js e npm.
+- Criar e compreender a estrutura de um projeto React.
+- Publicar uma aplicação com deploy na Vercel.
 
 ## Resumo
 
-Um ambiente front-end moderno combina editor de código, controle de versão, runtime JavaScript e gerenciador de pacotes. O Git registra as mudanças localmente; o GitHub compartilha o repositório; Node.js executa JavaScript fora do navegador; e o npm instala e controla as dependências do projeto.
-
-A aula também apresenta o fluxo completo de criação, execução, versionamento e deploy de uma aplicação React.
+A aula prepara o ambiente de desenvolvimento front-end: controle de versão com Git/GitHub, editor (VS Code), runtime (Node.js), gerenciador de pacotes (npm/npx) e fluxo de criação/publicação de projeto React na Vercel.
 
 ## Versionamento
 
-Versionar é manter um histórico identificável de cada mudança. Isso permite descobrir quem alterou um arquivo, quando a alteração ocorreu e por que ela foi feita.
+### Versionamento × backup
 
 | Versionamento | Backup |
 | --- | --- |
-| Mantém o histórico das alterações | Guarda uma cópia de determinado momento |
-| Registra autoria e contexto | Normalmente não explica quem mudou |
-| Permite comparação e merge | Costuma restaurar a cópia inteira |
-| Favorece trabalho simultâneo | Pode gerar arquivos duplicados |
-| Possibilita reversão granular | Oferece restauração pontual |
+| Histórico de cada alteração | Cópia pontual do estado atual |
+| Quem, quando e por quê mudou | Sem rastreio de autoria |
+| Colaboração simultânea | Arquivo único, sem merge |
+| Reversão granular | Restauração total apenas |
 
-### Versionamento semântico
+Versionamento registra histórico completo, rastreabilidade e colaboração segura.
 
-O padrão **SemVer** usa `MAJOR.MINOR.PATCH`.
+### O caos antes do versionamento
 
-| Parte | Quando alterar | Exemplo |
+- Arquivos duplicados sem contexto (`versao_final_agora_sim2.zip`).
+- Código perdido por alterações sem controle.
+- Conflitos entre desenvolvedores no mesmo arquivo.
+- Ausência de histórico.
+
+### Benefícios
+
+- **Trabalho simultâneo:** vários desenvolvedores atuam sem sobrescrever trabalho.
+- **Menos retrabalho:** conflitos identificados cedo.
+- **Auditoria e rastreabilidade:** quem alterou o quê, quando e por quê.
+- **Recuperação de versões:** voltar a qualquer ponto do histórico.
+
+### Conceito
+
+Versionamento é o processo de atribuir um identificador único a cada versão de um documento ou software. Pode ser numérico (v1.0, v1.1, v2.0) ou baseado em datas. Registra o que foi alterado, por quem e quando, garantindo rastreabilidade e auditoria.
+
+## Versionamento semântico (SemVer)
+
+Padrão **MAJOR.MINOR.PATCH** (ex.: `2.1.3`):
+
+| Parte | Significado | Exemplo |
 | --- | --- | --- |
-| `MAJOR` | mudança incompatível com a versão anterior | `1.4.2` → `2.0.0` |
-| `MINOR` | nova funcionalidade compatível | `1.4.2` → `1.5.0` |
-| `PATCH` | correção compatível | `1.4.2` → `1.4.3` |
+| **MAJOR** | Mudança incompatível com versões anteriores | `2.0.0` |
+| **MINOR** | Nova funcionalidade compatível | `1.1.0` |
+| **PATCH** | Correção de bug sem alteração na API | `1.0.1` |
 
-A versão `1.0.0` costuma indicar a primeira versão pública estável; versões `0.x.x` representam desenvolvimento inicial.
+- `1.0.0`: lançamento público estável.
+- `0.x.x`: desenvolvimento inicial.
+- Exemplo: `1.0.0` → `1.1.0` (funcionalidade compatível) → `1.1.1` (bug fix) → `2.0.0` (mudança incompatível).
 
-Mudanças comuns incluem correção de bugs, novas funcionalidades, melhorias, refatoração, desempenho, segurança, atualização de dependências e testes.
+### Exemplos de alterações no código
 
-### Benefícios do versionamento
+- **Bug fix:** correção de erros.
+- **New feature:** nova funcionalidade.
+- **Feature enhancement:** melhoria em funcionalidade existente.
+- **Refactoring:** reorganização do código.
+- **Performance:** otimização de velocidade/eficiência.
+- **Security patch:** correção de vulnerabilidades.
+- **Dependency update:** atualização de bibliotecas/frameworks.
+- **Adding tests:** inclusão de testes automatizados.
 
-- Permite trabalho simultâneo sem sobrescrever o código de outras pessoas.
-- Identifica conflitos antes que eles causem retrabalho.
-- Mantém auditoria de quem alterou o quê, quando e por qual motivo.
-- Permite recuperar versões anteriores e testar mudanças antes da publicação.
+## Git e controle de versão
 
-## Git e GitHub
+### O que é Git?
 
-### Configuração inicial
+Sistema de controle de versão de arquivos, instalado no computador e utilizado via linha de comando. Permite sincronizar com repositórios online, registrar versões, acompanhar mudanças e restaurar versões anteriores.
 
-Após instalar o Git, confirme e configure a identidade:
+### Instalação e configuração
 
-~~~sh
+```bash
 git --version
-git config --global user.name "Seu Nome"
-git config --global user.email "seu-email@exemplo.com"
-~~~
+git config --global user.name "<Nome>"
+git config --global user.email "<Email>"
+```
 
-### Fluxo básico
-
-~~~sh
-git init
-git status
-git add .
-git commit -m "Adiciona estrutura inicial do projeto"
-git branch -M main
-git remote add origin URL_DO_REPOSITORIO
-git push -u origin main
-~~~
+No VS Code: aba Controle de Código-Fonte; instalar Git se solicitado.
 
 ### Tags
 
-Tags marcam pontos importantes do histórico, como lançamentos:
+Marcadores para pontos específicos do histórico, como versões estáveis.
 
-~~~sh
+- **Leve (lightweight):** apenas nome para um commit.
+- **Anotada (annotated):** armazena data, autor e mensagem.
+
+```bash
 git tag
-git tag v1.0.0
-git push origin v1.0.0
-~~~
+git tag 1.0.0
+git push origin <nome da tag>
+```
 
-Uma tag leve identifica um commit. Uma tag anotada também pode guardar autor, data e mensagem.
+### Boas práticas Git
 
-### Boas práticas
+- Commits pequenos e frequentes.
+- Mensagens de commit claras (o que e por quê).
+- Manter a branch principal estável.
+- Usar branches para funcionalidades e correções.
+- Testes automatizados antes de merge.
 
-- Faça commits pequenos e frequentes.
-- Escreva mensagens que indiquem claramente o que mudou.
-- Mantenha a branch principal estável.
-- Use branches para desenvolver funcionalidades e correções.
-- Teste antes de integrar ou publicar.
-- Não envie credenciais, `node_modules/` nem arquivos locais de ambiente.
+## IDE e Visual Studio Code
 
-## Ferramentas do ambiente
+IDE (Integrated Development Environment) reúne recursos para desenvolver, testar, executar e depurar software. O VS Code é um editor de código que, por extensões e ferramentas integradas, oferece recursos típicos de IDE (terminal, depuração, controle de código-fonte).
 
-### Visual Studio Code
-
-O VS Code é um editor que oferece recursos típicos de uma IDE por meio de extensões e ferramentas integradas, como terminal, depuração e controle de código-fonte.
+## Node.js e npm
 
 ### Node.js
 
-Node.js é um ambiente de execução JavaScript fora do navegador. Verifique a instalação com:
+Ambiente de execução JavaScript no backend/servidor. Permite usar JavaScript no servidor e no navegador, facilitando integração front/back.
 
-~~~sh
+```bash
 node --version
-~~~
+```
 
 ### npm e npx
 
-- **npm:** instala, atualiza e remove pacotes e executa scripts do projeto.
-- **npx:** executa um pacote sem exigir uma instalação global prévia.
-- **package.json:** descreve o projeto, suas dependências e seus scripts.
-- **package-lock.json:** registra versões exatas da árvore de dependências.
-- **node_modules/:** armazena os pacotes instalados e não deve ser versionada.
+- **npm (Node Package Manager):** gerenciador de pacotes do Node.js; instala, atualiza e remove bibliotecas/frameworks; usa `package.json` para registrar dependências.
+- **npx:** executador de pacotes npm; permite executar pacotes sem instalação global permanente.
 
-Comandos frequentes:
+## Criando um projeto React
 
-~~~sh
-npm install
-npm start
-npm run build
-~~~
-
-## Projeto React apresentado na aula
-
-O material usa Create React App no fluxo inicial:
-
-~~~sh
+```bash
 npx create-react-app meu-projeto-react
 cd meu-projeto-react
 code .
 npm start
-~~~
+```
+
+O `create-react-app` gera estrutura com Webpack, Babel, servidor de desenvolvimento, scripts de build/teste e estrutura básica de pastas.
 
 ### Estrutura básica
 
 | Caminho | Função |
 | --- | --- |
-| `public/` | HTML e arquivos públicos |
-| `src/` | código-fonte da aplicação |
-| `src/index.js` | ponto de entrada que renderiza a aplicação |
-| `src/App.js` | componente raiz |
-| `src/App.css` | estilos do componente principal |
-| `src/index.css` | estilos globais |
-| `.gitignore` | arquivos e pastas que o Git deve ignorar |
-| `package.json` | dependências, metadados e scripts |
+| `node_modules/` | Pacotes instalados; usar `npm i` para instalar dependências |
+| `public/` | Arquivos HTML, JSON, imagens e estáticos |
+| `src/` | Código JS/React do projeto |
+| `src/index.js` | Ponto de entrada do React (renderiza App no DOM) |
+| `src/App.js` | Componente raiz da aplicação |
+| `src/App.css` | Estilos do componente App |
+| `src/index.css` | Estilos globais |
+| `.gitignore` | Arquivos/pastas ignorados pelo Git |
+| `package.json` / `package-lock.json` | Dependências, scripts e configuração |
 
-## Deploy com Vercel
+## Deploy e hospedagem com Vercel
 
-Deploy é o processo de preparar e publicar uma aplicação em um ambiente acessível às pessoas usuárias. O fluxo apresentado é:
+**Deploy:** processo de colocar uma aplicação em produção, tornando-a acessível aos usuários finais. Etapas: compilação, configuração do ambiente, testes finais e publicação.
 
-1. desenvolver e testar localmente;
-2. enviar o projeto para o GitHub;
-3. conectar o repositório à Vercel;
-4. configurar o build quando necessário;
-5. publicar e validar a URL;
-6. usar novos pushes para gerar atualizações automáticas.
+**Vercel:** plataforma para deploy de sites estáticos e aplicações modernas.
 
-A Vercel oferece integração com Git, CDN, deploys automáticos e possibilidade de rollback.
+- Integração com Git (GitHub/GitLab/Bitbucket) e deploys automáticos a cada push.
+- Suporte a Next.js, Nuxt.js, React, Vue e outros.
+- Deploys instantâneos e rollback.
+- Serverless Functions, CDN global, performance e escalabilidade.
 
 ## Atividade
 
-Desenvolver uma aplicação React no VS Code, versioná-la com Git, enviá-la ao GitHub e publicá-la na Vercel. A entrega deve disponibilizar o código no repositório e a aplicação em uma URL pública.
-
-Também permanece a produção, em grupo, do relatório técnico sobre um framework front-end, com no mínimo cinco páginas.
+- Desenvolver uma aplicação React no VS Code.
+- Versionar com Git e publicar no GitHub.
+- Realizar deploy na Vercel com URL pública.
+- Em grupo, elaborar relatório técnico em PDF (mínimo 5 páginas) sobre um framework front-end: características, vantagens, aplicações no mercado e exemplo em projeto Web.
 
 ## Checklist de revisão
 
-- [ ] Git, Node.js e npm respondem aos comandos de versão.
-- [ ] Minha identidade está configurada no Git.
-- [ ] Sei explicar `MAJOR.MINOR.PATCH`.
-- [ ] Entendo a função de `package.json`, `package-lock.json` e `node_modules/`.
-- [ ] Consigo criar, executar e versionar um projeto React.
-- [ ] Sei conectar o GitHub à Vercel e validar o deploy.
+- [ ] Sei diferenciar versionamento e backup.
+- [ ] Entendo SemVer (`MAJOR.MINOR.PATCH`).
+- [ ] Git, Node.js e npm instalados e configurados.
+- [ ] Consigo criar e executar um projeto React.
+- [ ] Sei publicar o projeto na Vercel.
 
-## Perguntas para estudar
+## Referências
 
-1. Por que um repositório Git não é apenas um backup?
-2. Quando uma versão deve passar de `1.5.3` para `2.0.0`?
-3. Qual é a diferença entre npm e npx?
-4. Por que `node_modules/` não deve ser enviada ao Git?
-5. Como um push no GitHub pode atualizar uma aplicação publicada?
+- SOUZA, Natan. *Bootstrap 4*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP...* Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.

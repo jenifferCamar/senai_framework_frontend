@@ -4,116 +4,110 @@
 
 ## Objetivos da aula
 
-- Entender APIs, REST, HTTP, endpoints e JSON.
-- Acompanhar o ciclo de uma requisição entre front-end e servidor.
-- Identificar as responsabilidades de um back-end e de um web service.
-- Criar uma API REST simples com Node.js e Express.
-- Publicar a API e consumi-la em uma aplicação front-end.
+- Entender API, REST, HTTP, endpoint e JSON.
+- Compreender o fluxo de uma requisição entre front-end e servidor.
+- Criar e publicar uma API simples com Express e Render.
+- Consumir uma API no front-end.
 
 ## Resumo
 
-Uma API define como sistemas diferentes se comunicam. Em aplicações web, o front-end envia uma requisição HTTP a um endpoint; o servidor executa a lógica necessária, acessa dados quando preciso e devolve uma resposta, frequentemente em JSON.
+A aula apresenta como o front-end se comunica com serviços por HTTP/REST, usando JSON como formato de troca. Também mostra a criação de uma API com Node.js/Express, deploy no Render e consumo por uma aplicação front-end.
 
-A aula percorre esse fluxo e apresenta Express como uma forma simples de criar uma API em Node.js, Render para hospedar o serviço e Vercel para publicar o front-end consumidor.
+## API (Application Programming Interface)
 
-## Conceitos principais
-
-### API
-
-**API (Application Programming Interface)** é um conjunto de regras, rotinas e contratos que permite a interação entre componentes de software. Ela separa a interface visual da implementação que processa ou fornece os dados.
+Uma API é um conjunto de protocolos, rotinas e ferramentas para construção de software. Define como diferentes componentes de software devem interagir, permitindo que sistemas distintos se comuniquem.
 
 ### REST
 
-REST é um estilo arquitetural usado em sistemas distribuídos. Entre os princípios apresentados estão:
+REST (Representational State Transfer) é um estilo arquitetural para sistemas distribuídos na web. Princípios:
 
-- separação entre cliente e servidor;
-- comunicação sem estado entre requisições;
-- recursos identificados por URIs;
-- uso dos métodos HTTP;
-- troca de representações, como JSON.
+- Comunicação cliente-servidor sem estado (stateless).
+- Uso padrão de métodos HTTP.
+- Recursos identificados por URIs.
+- Representações de dados (como JSON).
 
-### HTTP
+## Protocolo HTTP
 
-HTTP define como clientes e servidores trocam mensagens na web. Cada requisição é independente e contém as informações necessárias para ser processada.
+HTTP (Hypertext Transfer Protocol) estabelece regras para troca de informações entre clientes (navegadores) e servidores.
 
-| Método | Uso principal | Exemplo |
+- **Modelo cliente-servidor:** navegador faz requisições a servidores web.
+- **Stateless:** cada requisição é independente.
+- **Baseado em texto:** mensagens legíveis.
+
+### Métodos HTTP
+
+| Método | Finalidade | Características |
 | --- | --- | --- |
-| `GET` | consultar recursos | listar usuários |
-| `POST` | criar um recurso | cadastrar usuário |
-| `PUT` | substituir um recurso | trocar todos os dados de um usuário |
-| `PATCH` | atualizar parte de um recurso | alterar somente o e-mail |
-| `DELETE` | remover um recurso | excluir usuário |
+| `GET` | Recuperar informações | Seguro, idempotente |
+| `POST` | Criar novos recursos | Não idempotente |
+| `PUT` | Substituir completamente um recurso | Atualização completa |
+| `PATCH` | Atualizar parcialmente um recurso | Atualização parcial |
+| `DELETE` | Remover um recurso | Idempotente |
 
-`GET` não deve alterar dados. O material destaca `GET` como seguro e idempotente, `POST` como não idempotente e `DELETE` como idempotente. `PUT` substitui o recurso inteiro, enquanto `PATCH` atualiza apenas parte dele.
+## Fluxo de uma requisição na prática
 
-### Endpoint
+1. **Navegador/Front-end:** usuário acessa a página ou clica em um botão.
+2. **Requisição HTTP:** navegador envia requisição (GET, POST, PUT, DELETE).
+3. **Servidor Express.js:** backend recebe, identifica rota e executa lógica.
+4. **Banco de dados/API externa:** busca, grava ou atualiza informações.
+5. **Resposta JSON:** servidor retorna dados em JSON.
+6. **Atualização da tela:** front-end recebe resposta e exibe dados/mensagens.
 
-Um endpoint combina uma URL e uma operação disponibilizada pela API. Por exemplo:
+## Endpoint
 
-~~~text
-GET /usuarios
-POST /usuarios
-GET /usuarios/42
-PATCH /usuarios/42
-DELETE /usuarios/42
-~~~
+Endpoint é uma URL específica que fornece acesso a um recurso ou funcionalidade em uma API. Representa o ponto de comunicação entre cliente e servidor.
 
-O caminho identifica o recurso e o método indica a ação.
+Exemplo:
 
-Catálogos como o [Free Public APIs](https://www.freepublicapis.com/) reúnem serviços públicos que podem ser usados para estudar e desenvolver integrações.
+```text
+GET  /usuarios      -> lista usuários
+POST /usuarios      -> adiciona usuário
+```
 
-### JSON
+## Repositórios de APIs públicas
 
-JSON é um formato textual leve para troca de dados. Ele representa objetos por pares de nome e valor e coleções por arrays.
+Catálogos de APIs públicas ajudam a estudar e integrar dados reais em aplicações. Exemplo: [Free Public APIs](https://www.freepublicapis.com/).
 
-~~~json
+## JSON (JavaScript Object Notation)
+
+Formato leve de troca de dados:
+
+- fácil para humanos ler/escrever;
+- fácil para máquinas parsear/gerar.
+
+Estruturas:
+
+- objetos: pares nome/valor;
+- arrays: listas ordenadas de valores.
+
+```json
 {
-  "data": "2026-08-27",
-  "hora": "19:30:00"
+  "nome": "Ana",
+  "ativo": true,
+  "interesses": ["web", "javascript"]
 }
-~~~
+```
 
-No JavaScript, uma resposta pode ser convertida com o método `response.json()`.
+## Servidor backend e web service
 
-## Ciclo de uma requisição
+- **Servidor backend:** processa requisições, gerencia dados e fornece respostas para clientes. Funções: armazenar/recuperar dados, executar regras de negócio, fornecer APIs.
+- **Web service:** serviço acessível via web (HTTP/HTTPS) que permite comunicação padronizada entre sistemas heterogêneos.
 
-1. A pessoa interage com a interface.
-2. O front-end envia uma requisição HTTP.
-3. O servidor identifica rota e método.
-4. A aplicação executa a regra de negócio e acessa dados ou serviços.
-5. O servidor devolve uma resposta em JSON.
-6. O front-end trata a resposta e atualiza a tela.
-
-~~~text
-Pessoa → Front-end → HTTP → API/Express → dados
-Pessoa ← interface atualizada ← JSON ← resposta
-~~~
-
-## Back-end e web service
-
-- **Servidor back-end:** processa requisições, aplica regras de negócio, gerencia dados e fornece respostas.
-- **Web service:** serviço acessível por HTTP/HTTPS que permite comunicação padronizada entre sistemas diferentes.
-
-## API REST com Express
+## Criando uma API REST com Express
 
 ### Preparação
 
-Em uma nova pasta de projeto:
+```bash
+npm install express
+npm install cors express
+```
 
-~~~sh
-npm init -y
-npm install express cors
-~~~
+- **Express:** framework minimalista para Node.js; facilita servidores, rotas e middlewares.
+- **CORS:** mecanismo de segurança que controla acesso entre domínios diferentes no navegador.
 
-- **Express:** simplifica servidor, rotas e middlewares no Node.js.
-- **CORS:** controla quais origens podem acessar o serviço pelo navegador.
-- **Middleware:** função executada durante o processamento de uma requisição.
+### Exemplo `api.js`
 
-### Exemplo mínimo
-
-Um `api.js` para a atividade de data e hora pode seguir esta estrutura:
-
-~~~js
+```js
 const express = require("express");
 const cors = require("cors");
 
@@ -124,96 +118,68 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/data-hora", (request, response) => {
-  response.json({
-    dataHora: new Date().toISOString()
-  });
+  response.json({ dataHora: new Date().toISOString() });
 });
 
 app.listen(port, () => {
   console.log(`API executando na porta ${port}`);
 });
-~~~
+```
 
-Execute localmente:
-
-~~~sh
+```bash
 node api.js
-~~~
+```
 
-Teste no navegador ou em um cliente HTTP usando `http://localhost:3000/data-hora`.
+### Quando usar Express.js
 
-### Consumo no front-end
+- APIs REST eficientes, integração com bancos de dados e backends escaláveis.
+- Páginas com templates e middlewares (autenticação, logs, erros).
+- Prototipagem rápida.
+- Evitar para tempo real pesado (preferir WebSockets) ou processamento pesado (workers).
 
-~~~js
-async function carregarDataHora() {
-  const response = await fetch("URL_DA_API/data-hora");
+## Render para deploy
 
-  if (!response.ok) {
-    throw new Error("Não foi possível consultar a API");
-  }
+Render é uma plataforma de hospedagem em nuvem com integração Git, deploy contínuo, SSL e suporte a Node.js/Python.
 
-  const data = await response.json();
-  document.querySelector("#data-hora").textContent = data.dataHora;
-}
+Passos básicos:
 
-carregarDataHora();
-~~~
-
-O front-end deve prever pelo menos três estados: carregando, sucesso e erro.
-
-### Quando usar Express
-
-Express é adequado para APIs REST, integração com bancos de dados, páginas com templates, autenticação, logs e prototipagem rápida. Para aplicações em tempo real, WebSockets podem ser mais apropriados; para processamento pesado, é melhor utilizar workers ou serviços específicos.
-
-## Publicação
-
-O fluxo apresentado para a API é:
-
-1. enviar o back-end para um repositório no GitHub;
-2. criar um Web Service no Render;
-3. conectar o repositório;
-4. configurar `node api.js` como comando de início;
-5. publicar e testar a URL gerada;
-6. configurar o front-end com a URL pública;
-7. publicar o front-end, por exemplo, na Vercel.
-
-Back-end e front-end devem ficar em repositórios separados, conforme a atividade.
+1. Commit do projeto no GitHub.
+2. Criar conta em [dashboard.render.com](https://dashboard.render.com).
+3. Criar novo **Web Service** e conectar o repositório.
+4. Build Command: `node` / Start Command: `node api.js`.
+5. Deploy e teste na URL `*.onrender.com`.
 
 ## Atividades
 
-### Atividade 01 — Pesquisa de projetos
+### Atividade 01 — Pesquisa de APIs no GitHub
 
-Pesquisar dez projetos no GitHub que consumam APIs. Clonar e analisar cada um, identificando o framework e as APIs usadas. Criar um arquivo Markdown com uma tabela detalhada.
-
-Modelo:
-
-| Projeto | Repositório | Framework | API consumida | Finalidade |
-| --- | --- | --- | --- | --- |
-| Exemplo | URL | React | Nome da API | Dados exibidos |
+- Pesquisar 10 projetos no GitHub que utilizem algum tipo de API.
+- Clonar e analisar: framework utilizado e APIs consumidas.
+- Criar arquivo Markdown com tabela detalhando projetos e informações.
 
 ### Atividade 02 — API de data e hora
 
-1. Criar uma API Express com uma rota que retorne data e hora.
-2. Publicar a API no Render.
-3. Criar um front-end que consulte a API e exiba o resultado.
-4. Publicar o front-end.
-5. Separar front-end e API em repositórios diferentes.
-6. Produzir um documento com capturas do código, aplicações funcionando, painéis do Render e da Vercel e links dos repositórios.
+1. Criar uma API com Express, definindo rota de consulta de data e hora.
+2. Fazer deploy no Render, conectando ao repositório.
+3. Desenvolver aplicação frontend que consuma essa API e apresente data e hora na tela.
+4. Usar outro repositório para separar API e front-end.
+5. Organizar documento com prints do código, aplicação funcionando, painéis Render/Vercel e links dos repositórios.
 
 ## Checklist de revisão
 
-- [ ] Sei diferenciar API, endpoint e web service.
-- [ ] Consigo associar operações CRUD aos métodos HTTP.
-- [ ] Entendo a estrutura de objetos e arrays em JSON.
-- [ ] Consigo explicar o ciclo completo de uma requisição.
-- [ ] A API Express funciona localmente.
-- [ ] O front-end trata carregamento, sucesso e erro.
-- [ ] API e front-end estão publicados e documentados em repositórios separados.
+- [ ] Sei diferenciar API, REST, endpoint e web service.
+- [ ] Conheço métodos HTTP e suas características.
+- [ ] Entendo JSON e o fluxo de requisição.
+- [ ] Consigo criar uma API Express com CORS.
+- [ ] Sei publicar no Render e consumir no front-end.
 
-## Perguntas para estudar
+## Referências
 
-1. O que significa uma API REST ser stateless?
-2. Qual é a diferença entre `PUT` e `PATCH`?
-3. Como método e URL formam um endpoint?
-4. Por que CORS interfere em chamadas feitas pelo navegador?
-5. Que responsabilidades devem permanecer no front-end e no back-end?
+- SOUZA, Natan. *Bootstrap 4*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP...* Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.

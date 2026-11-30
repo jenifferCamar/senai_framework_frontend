@@ -2,71 +2,106 @@
 
 [← Voltar ao índice](../../README.md) · [Abrir material da aula](material-aula-06.pdf)
 
-## Objetivos
+## Objetivos da aula
 
-- Organizar pessoas, tarefas, tecnologias e prazos de um projeto front-end.
-- Transformar uma ideia em requisitos claros e itens de backlog.
-- Priorizar, estimar e acompanhar atividades.
-- Definir critérios objetivos para considerar uma tarefa concluída.
-- Aplicar práticas de Scrum, Kanban, branches e Sprints ao Projeto Integrador.
+- Compreender por que gerenciar projetos front-end.
+- Organizar requisitos, backlog, prioridades e estimativas.
+- Aplicar Definition of Done e práticas de Scrum/Kanban.
+- Planejar a gestão do Projeto Integrador Interdisciplinar.
 
 ## Resumo
 
-Projetos front-end podem crescer rapidamente. Sem planejamento, surgem tarefas esquecidas, requisitos confusos, retrabalho, conflitos no Git, atrasos e problemas de integração. A gestão organiza o trabalho e cria responsabilidades claras, prioridades definidas, entregas incrementais e acompanhamento do progresso.
+A aula apresenta fundamentos de gestão aplicados a projetos front-end: transformar ideias em requisitos, organizar backlog, priorizar, estimar, definir critérios de conclusão e acompanhar o trabalho com práticas ágeis.
 
-O fluxo recomendado parte de uma ideia, transforma-a em requisitos, organiza os itens no backlog, prioriza e estima as atividades, desenvolve, revisa, testa e disponibiliza as entregas.
+## Por que gerenciar um projeto front-end?
 
-## Requisitos, histórias e tarefas
+### Sem planejamento
 
-- **Requisito:** necessidade que o sistema deve atender, como permitir o gerenciamento de tarefas.
-- **História de usuário:** descreve uma necessidade sob a perspectiva de quem usa o sistema. Exemplo: “Como usuário, quero criar uma tarefa”.
-- **Tarefas:** partes executáveis da história, como criar o formulário, criar o componente, validar campos, integrar a API e criar testes.
+- Tarefas esquecidas.
+- Requisitos confusos.
+- Retrabalho.
+- Conflitos no Git.
+- Atrasos.
+- Problemas de integração.
+- Dificuldade para acompanhar o progresso.
 
-## Backlog, prioridade e estimativa
+### Com gestão
 
-O backlog reúne funcionalidades, melhorias, correções e outras atividades necessárias para desenvolver e evoluir o produto. Cada item deve receber uma prioridade para orientar o que será feito primeiro.
+- Responsabilidades claras.
+- Prioridades definidas.
+- Entregas incrementais.
+- Acompanhamento do progresso.
+- Redução de retrabalho.
 
-As estimativas representam a complexidade relativa das atividades. Elas ajudam a equipe a selecionar um conjunto viável de tarefas para uma Sprint e a acompanhar o esforço necessário sem confundir estimativa com prazo exato.
+## Gestão de projetos front-end
 
-## Definition of Done
+Gerenciar projetos front-end significa organizar pessoas, tarefas, tecnologias e prazos para transformar uma ideia em uma aplicação funcional. Decisões precisam ser planejadas, acompanhadas e ajustadas para garantir entregas contínuas e alinhadas aos objetivos.
 
-A **Definition of Done** reúne os critérios que uma tarefa precisa cumprir para ser considerada concluída. Um item pode exigir:
+## Gestão de requisitos
+
+Um projeto normalmente começa com uma ideia, que precisa ser transformada em requisitos claros e posteriormente organizada em um backlog. Depois, as atividades são priorizadas, desenvolvidas, revisadas, testadas e finalmente disponibilizadas aos usuários através de um processo estruturado.
+
+### Requisito, história e tarefa
+
+- **Requisito:** sistema deve permitir gerenciamento de tarefas.
+- **User story:** "Como usuário, quero criar uma tarefa".
+- **Tarefas:**
+  - criar formulário;
+  - criar componente;
+  - validar campos;
+  - integrar API;
+  - criar testes.
+
+## Gestão do backlog
+
+O backlog reúne funcionalidades, melhorias, correções e outras atividades necessárias para desenvolver e evoluir o produto. Os itens podem receber prioridades diferentes, permitindo que a equipe concentre esforços inicialmente nas funcionalidades mais importantes.
+
+## Gestão de prioridade e estimativa
+
+- **Priorização:** ajuda a determinar quais funcionalidades devem ser desenvolvidas primeiro, considerando objetivos, necessidades e restrições.
+- **Estimativas:** ajudam a compreender a complexidade relativa das atividades antes de assumir determinado conjunto de tarefas.
+
+## Definition of Done (DoD)
+
+Definition of Done estabelece critérios necessários para considerar uma tarefa realmente concluída. Exemplos:
 
 - código implementado;
 - testes realizados;
 - revisão concluída;
 - responsividade verificada;
-- integração realizada;
-- documentação atualizada;
-- branch integrada sem conflitos.
+- integração realizada.
 
-## Scrum, Sprint e Kanban
+## Scrum
 
-Scrum é um framework ágil para desenvolver produtos complexos de forma incremental, com inspeção frequente, adaptação e entregas contínuas. A equipe pode organizar o trabalho em Sprints, acompanhar o fluxo em um quadro Kanban e revisar o progresso ao final de cada ciclo.
+Scrum é um framework ágil para desenvolver produtos complexos de forma incremental, permitindo inspeção frequente, adaptação e entregas contínuas. No front-end, ajuda a organizar requisitos, priorizar funcionalidades, planejar Sprints e acompanhar o trabalho da equipe.
 
-Branches devem separar funcionalidades e correções do código principal. Commits pequenos e claros ajudam a registrar a evolução e facilitam a colaboração.
+## Repositórios complementares
+
+- https://github.com/deivisontakatu/aula-gestao
+- https://github.com/deivisontakatu/aula-gestao-produto
+- https://github.com/deivisontakatu/aula-scrum
 
 ## Atividade
 
-Planejar a gestão do Projeto Integrador Interdisciplinar utilizando:
+1. Planejar uma maneira de gerenciar as tarefas do Projeto Integrador Interdisciplinar utilizando conceitos apresentados na aula.
+2. Cada grupo deverá criar backlog, prioridades, tarefas, estimativas, Sprint, Kanban, branches e critérios de conclusão.
+3. Documentar todo o processo em um arquivo Markdown e utilizar o board criado para realizar a gestão do projeto.
 
-1. backlog;
-2. prioridades;
-3. tarefas;
-4. estimativas;
-5. Sprint;
-6. quadro Kanban;
-7. branches;
-8. critérios de conclusão.
+## Checklist de revisão
 
-O processo deve ser documentado em um arquivo Markdown, e o board criado deve ser utilizado para acompanhar a gestão do projeto.
+- [ ] Entendo a diferença entre requisito, história e tarefa.
+- [ ] Sei montar backlog com prioridades e estimativas.
+- [ ] Sei definir Definition of Done.
+- [ ] Entendo o papel de Scrum, Sprint e Kanban.
+- [ ] O processo de gestão está documentado.
 
-## Checklist
+## Referências
 
-- [ ] Os requisitos estão claros e divididos em histórias e tarefas.
-- [ ] O backlog está organizado por prioridade.
-- [ ] As tarefas possuem estimativas.
-- [ ] A equipe definiu uma Sprint e um quadro Kanban.
-- [ ] As branches e o fluxo de integração estão definidos.
-- [ ] A Definition of Done foi registrada.
-- [ ] O processo está documentado em Markdown.
+- SOUZA, Natan. *Bootstrap 4*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP...* Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.

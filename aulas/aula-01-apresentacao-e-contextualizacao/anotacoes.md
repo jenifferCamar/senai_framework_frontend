@@ -4,114 +4,128 @@
 
 ## Objetivos da aula
 
-- Conhecer a proposta, a metodologia e os critérios de avaliação da disciplina.
-- Entender o papel do front-end em uma aplicação web.
-- Identificar os principais temas que serão estudados durante o semestre.
-- Organizar os grupos e o repositório que acompanharão as atividades.
+- Conhecer a apresentação da disciplina e a contextualização do tema.
+- Entender o plano de aulas/ensino, sequência de conteúdos e metodologia.
+- Compreender os critérios de avaliação e as primeiras atividades.
+- Relacionar front-end, UX, versionamento/deploy e frameworks ao cenário profissional.
 
 ## Resumo
 
-O front-end é a camada da aplicação com a qual a pessoa usuária interage. Ele reúne a interface, a organização visual, a experiência de uso e a comunicação com os serviços responsáveis pelo processamento dos dados.
+A aula apresenta a disciplina de Frameworks Front-end, seus objetivos, metodologia e avaliação. Também contextualiza o papel do front-end nas aplicações web modernas: interfaces rápidas, organizadas e fáceis de manter, apoiadas por boas práticas de arquitetura, versionamento e publicação.
 
-Frameworks e bibliotecas ajudam a construir aplicações modernas com uma arquitetura mais organizada. Ao longo da disciplina, o trabalho passa por ambiente de desenvolvimento, componentes, interfaces, boas práticas, integração com APIs, versionamento e publicação na web.
+## Conteúdo da aula
 
-### Contexto profissional
+### Apresentação e plano de ensino
 
-Os slides destacam que frameworks front-end são importantes porque as aplicações web atuais precisam ser rápidas, organizadas e fáceis de manter. Essa organização depende também da arquitetura de software, isto é, de como as diferentes partes da aplicação se relacionam.
+- Apresentação da disciplina e contextualização.
+- Plano de aulas e ensino: objetivos de aprendizagem, ementa, conteúdo programático, metodologia, recursos didáticos, avaliação e bibliografia.
+- Apresentação da turma e do professor.
 
-## Conceitos principais
+### Contexto da disciplina
 
-### Desenvolvimento front-end
+- Frameworks front-end são um requisito estratégico para competitividade empresarial.
+- Arquitetura de software: como as partes da aplicação se interligam para melhoria das aplicações.
+- Aplicações web modernas utilizam frameworks front-end para entregar interfaces rápidas, organizadas e fáceis de manter.
 
-O desenvolvimento front-end combina três fundamentos:
+### O que é desenvolvimento front-end?
 
-- **HTML:** estrutura e significado do conteúdo;
-- **CSS:** aparência, layout e responsividade;
-- **JavaScript:** comportamento, interação e comunicação com servidores.
+O front-end é a camada da aplicação com a qual o usuário interage diretamente. É responsável por:
 
-Antes do desenvolvimento, atividades como definição de escopo, prototipação e estudo de UX ajudam a validar ideias e reduzir retrabalho.
+- criação das interfaces;
+- organização visual dos elementos;
+- experiência do usuário (UX);
+- comunicação com sistemas responsáveis pelo processamento dos dados.
 
-### JavaScript puro
+### Arquitetura de um site
 
-**Vanilla JavaScript** é o uso de JavaScript sem frameworks ou bibliotecas externas. Ele é a base das abstrações usadas por React, Vue, Angular e outras tecnologias. Com JavaScript é possível manipular o DOM, responder a eventos e buscar dados em serviços externos.
-
-### Frameworks front-end
-
-Frameworks e bibliotecas front-end favorecem:
-
-- componentização e reutilização;
-- organização e manutenção do código;
-- gerenciamento do estado da interface;
-- navegação por rotas;
-- integração com APIs;
-- criação de interfaces responsivas;
-- testes, otimização e deploy.
-
-Entre as tecnologias apresentadas estão React, Vue e Angular.
+- Definição de escopo, prototipação e UX.
+- Conceito e importância no desenvolvimento web e UX/UI.
+- Validação de ideias, refinamento de usabilidade e iteração.
+- Uso de softwares de prototipação e desenvolvimento de projetos.
 
 ### Versionamento e deploy
 
-- **Versionamento:** registra a evolução do projeto e facilita a colaboração.
-- **GitHub:** hospeda o repositório e o histórico compartilhado.
-- **Deploy:** publica a aplicação para que ela possa ser acessada na web.
-- **Vercel:** plataforma citada na aula para publicar aplicações front-end conectadas ao GitHub.
+- Introdução ao versionamento e ao deploy como práticas essenciais no fluxo de desenvolvimento.
+- O portfólio de projetos da disciplina demonstra habilidades práticas, criatividade e domínio de ferramentas essenciais.
 
-## Percurso da disciplina
+### JavaScript (Vanilla JS)
 
-Os principais tópicos previstos são:
+- **O que é:** linguagem de script interpretada, essencial para o desenvolvimento front-end.
+- **Vanilla JS:** JavaScript puro, sem dependências externas, base para todas as abstrações.
+- **Importância:** permite manipulação de páginas, comunicação com servidores e lógica de interface.
 
-1. configuração do ambiente de desenvolvimento;
-2. fundamentos de JavaScript;
-3. frameworks CSS e front-end;
-4. componentes e construção de interfaces;
-5. estado, rotas e gerenciamento de dados;
-6. integração com APIs;
-7. Git, GitHub e boas práticas;
-8. deploy de aplicações.
+### Introdução a frameworks front-end
 
-Ao final, espera-se que a turma consiga desenvolver interfaces modernas, criar aplicações com frameworks, versionar o trabalho e publicar os projetos.
+- Conceito, importância e benefícios no desenvolvimento web.
+- Principais frameworks e bibliotecas: React, Vue e Angular.
+- Arquitetura e componentização: organização do código e reutilização.
+- Estado, rotas e gerenciamento de dados: manipulação do estado, roteamento e integração com APIs.
 
-## Metodologia e avaliação
+## O que estudaremos no semestre
 
-As aulas combinam exposição dialogada, discussões, estudos de caso, cenários profissionais e atividades práticas.
+- Ambiente de desenvolvimento.
+- Frameworks CSS e front-end.
+- Componentes e interfaces.
+- Boas práticas.
+- Deploy de aplicações.
+
+**Objetivo da disciplina:** desenvolver interfaces modernas; criar aplicações com frameworks front-end; utilizar Git e GitHub; publicar aplicações na Web.
+
+## Metodologia de ensino
+
+- Aulas expositivas dialogadas para construção conceitual.
+- Discussões para estimular o pensamento crítico.
+- Estudos de caso e cenários industriais.
+- Conexão entre teoria, prática e experiências profissionais.
+
+## Critérios de avaliação
 
 | Critério | Peso |
 | --- | :---: |
-| Desenvolvimento do projeto | 20% |
-| Apresentação do projeto | 20% |
-| Atividades | 15% |
+| Avaliação docente | 55% |
 | Projeto integrador | 35% |
 | Autoavaliação | 10% |
 
-O projeto deve ser acompanhado por uma documentação semelhante a um mini-TCC, registrando concepção, planejamento, execução, resultados, desafios, soluções e análise crítica. A apresentação deve evidenciar o processo de gestão, o backlog, as páginas implementadas e o benchmarking.
+**Composição da avaliação docente:**
+
+| Item | Peso |
+| --- | :---: |
+| Desenvolvimento de projeto | 20% |
+| Apresentação do projeto | 20% |
+| Realização das atividades | 15% |
+
+- **Desenvolvimento de projeto:** documentação completa como um "mini TCC", incluindo concepção, planejamento, execução, resultados, desafios, soluções e análise crítica.
+- **Apresentação do projeto:** entrega e apresentação com foco no processo de gestão, organização do backlog, páginas desenvolvidas e análise de benchmarking.
 
 ## Atividades
 
-### Atividade 01 — Projeto com Vanilla JavaScript
+### Atividade 01 — Projeto em Vanilla JS
 
-Criar um projeto com HTML, CSS e JavaScript; conectar o ambiente de desenvolvimento ao GitHub; versionar o código; e publicar a aplicação na Vercel.
+- Criar um projeto em Vanilla JS utilizando HTML, CSS e JavaScript.
+- Conectar o IDE (Ambiente de Desenvolvimento Integrado) com o GitHub.
+- Realizar o deploy da aplicação através da Vercel.
 
-### Atividade 02 — Organização do semestre e pesquisa
+### Atividade 02 — Organização e relatório técnico
 
-1. Formar um grupo de 3 a 5 integrantes e manter a mesma composição nas atividades semanais.
-2. Criar no GitHub o repositório principal das atividades da disciplina.
-3. Escrever um arquivo Markdown com o resumo da Aula 01.
-4. Escolher um framework front-end em grupo.
-5. Produzir um relatório técnico em PDF, com no mínimo cinco páginas, contendo características, vantagens, uso no mercado e exemplo em um projeto web.
+1. Formar grupos de 3 a 5 integrantes. As atividades semanais deverão ser desenvolvidas e entregues em grupo, utilizando a mesma composição.
+2. Criar um repositório no GitHub como diretório principal das atividades da disciplina durante todo o semestre. Criar um arquivo Markdown (`.md`) com resumo da Aula 01.
+3. Em grupo, escolher um framework front-end e elaborar um relatório técnico em PDF (mínimo de 5 páginas) apresentando características, vantagens, aplicações no mercado e um exemplo de utilização em projeto Web.
 
 ## Checklist de revisão
 
-- [ ] Sei explicar o que pertence à camada front-end.
-- [ ] Entendo a relação entre HTML, CSS e JavaScript.
-- [ ] Consigo diferenciar desenvolvimento puro do uso de frameworks.
-- [ ] Entendo para que Git, GitHub e deploy são usados.
-- [ ] Conheço os critérios e os pesos da avaliação.
-- [ ] O grupo e o repositório principal da disciplina estão definidos.
+- [ ] Sei explicar o papel do front-end em uma aplicação web.
+- [ ] Entendo a relação entre HTML, CSS e JavaScript no desenvolvimento front-end.
+- [ ] Reconheço a importância de UX, prototipação e validação de ideias.
+- [ ] Sei o que é Vanilla JS e por que é base para frameworks.
+- [ ] Conheço os critérios de avaliação e as atividades da aula.
 
-## Perguntas para estudar
+## Referências
 
-1. Qual é a responsabilidade do front-end em uma aplicação?
-2. Por que aprender JavaScript puro antes das abstrações?
-3. Como componentes melhoram a manutenção de uma interface?
-4. Qual é a diferença entre versionar e publicar uma aplicação?
-5. Quais evidências devem aparecer na documentação do projeto?
+- SOUZA, Natan. *Bootstrap 4: conheça a biblioteca front-end mais utilizada no mundo*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end: o caminho das pedras para ser um dev front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP, Servlets, JavaServer Faces, Hibernate, EJB 3 Persistence e Ajax*. Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.

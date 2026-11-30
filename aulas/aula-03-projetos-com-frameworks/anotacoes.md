@@ -4,206 +4,198 @@
 
 ## Objetivos da aula
 
-- Diferenciar framework de biblioteca.
+- Entender o que são frameworks front-end e por que utilizá-los.
+- Diferenciar framework e biblioteca.
 - Comparar React, Angular, Vue e Next.js.
-- Entender componentes, estado, reatividade, rotas e ferramentas de build.
-- Reconhecer a estrutura gerada por cada tecnologia.
-- Criar, versionar e comparar projetos equivalentes.
+- Criar projetos com diferentes tecnologias e compreender suas estruturas.
+- Importar/adaptar projetos existentes e versionar no GitHub.
 
 ## Resumo
 
-Frameworks front-end oferecem ferramentas, convenções e uma estrutura para desenvolver interfaces web. Eles reduzem repetição, estimulam componentização e simplificam tarefas como atualização da interface, roteamento, integração com APIs, build e testes.
+A aula compara frameworks front-end, mostra suas características comuns (componentização, reatividade, rotas, build, integração com APIs) e apresenta a criação de projetos em React, Angular, Vue e Next.js. A atividade propõe desenvolver o mesmo tema nas quatro tecnologias e comparar os resultados.
 
-A escolha da tecnologia deve considerar o tamanho e a complexidade do projeto, os conhecimentos da equipe, a curva de aprendizado, o ecossistema, a manutenção e os requisitos de renderização.
+## Introdução aos frameworks front-end
+
+Um framework front-end é um conjunto de ferramentas, bibliotecas e convenções que padronizam o desenvolvimento de interfaces web. Fornece estrutura pré-definida, acelerando a criação de aplicações complexas.
+
+| Sem framework | Com framework |
+| --- | --- |
+| Código manual, difícil manutenção, repetição | Componentes reutilizáveis, estado gerenciado, atualizações eficientes |
 
 ## Framework × biblioteca
 
 | Framework | Biblioteca |
 | --- | --- |
-| Define a estrutura e conduz o fluxo da aplicação | É chamada pelo código quando necessário |
-| Adota convenções mais abrangentes | Resolve um conjunto mais específico de problemas |
-| Oferece uma arquitetura mais completa | Dá mais liberdade para combinar ferramentas |
-| Exemplo: Angular | Exemplo: React |
+| Controla o fluxo (inversão de controle) | Você controla quando chamar |
+| Exige estrutura definida | Flexível, sem imposições |
+| Ex.: Angular, Vue | Ex.: React, jQuery |
 
-Essa diferença é frequentemente explicada pela **inversão de controle**: com uma biblioteca, a aplicação chama a ferramenta; com um framework, a estrutura do framework chama partes da aplicação nos momentos previstos.
+- **Biblioteca:** você chama `ReactDOM.render()` quando quiser.
+- **Framework:** Angular decide quando renderizar componentes.
 
-## Por que utilizar frameworks?
+## Por que utilizar um framework?
 
-- Aumentam a produtividade com soluções prontas para roteamento, estado e renderização.
-- Incentivam padrões e boas práticas de organização.
-- Facilitam a manutenção com mecanismos como Virtual DOM e Change Detection.
-- Oferecem documentação, plugins, comunidade e ferramentas de teste.
+- **Produtividade:** soluções prontas para roteamento, estado e renderização.
+- **Boas práticas:** código organizado em componentes e padrões reconhecidos.
+- **Manutenção:** Virtual DOM (React), Change Detection (Angular) e otimizações internas.
+- **Comunidade e suporte:** documentação, plugins e soluções para problemas comuns.
 
 ## Características comuns
 
-- **Componentização:** divide a interface em unidades independentes e reutilizáveis.
-- **Reatividade:** atualiza a interface quando o estado muda.
-- **Build e bundling:** transforma, combina e otimiza os arquivos para execução.
-- **Roteamento:** associa URLs a telas sem recarregar toda a aplicação.
-- **Integração com APIs:** conecta a interface a dados e serviços.
-- **Testabilidade:** permite validar componentes e fluxos.
-- **Comunidade:** disponibiliza documentação, plugins, exemplos e suporte.
-- **Boas práticas:** estimula organização, acessibilidade e padrões de projeto.
+- **Estrutura organizada:** separação de HTML/CSS/JS e componentização.
+- **Componentização:** componentes independentes e reutilizáveis.
+- **Programação reativa:** UI atualizada automaticamente quando o estado muda.
+- **Build e bundling:** minificação, transpilação e combinação de arquivos.
+- **Sistema de rotas:** SPAs com navegação suave.
+- **Integração com APIs:** chamadas assíncronas e sincronização de dados.
+- **Documentação e comunidade:** tutoriais, plugins e suporte.
+- **Padrões de design e acessibilidade:** componentes com boas práticas.
+- **Suporte a testes:** testes unitários e de integração.
 
-## Comparação das tecnologias
+## Comparação entre tecnologias
 
-| Tecnologia | Classificação | Destaques | Conhecimentos úteis |
+| Tecnologia | Tipo | Destaques | Conhecimentos úteis |
 | --- | --- | --- | --- |
-| **React** | biblioteca de interfaces | JSX, componentes, hooks, Virtual DOM e ecossistema flexível | HTML e JavaScript |
-| **Angular** | framework completo | TypeScript, CLI, roteamento, HTTP client, serviços e injeção de dependência | TypeScript e orientação a objetos |
-| **Vue** | framework progressivo | reatividade, Single-File Components e adoção gradual | JavaScript ou TypeScript |
-| **Next.js** | framework baseado em React | rotas por arquivos, renderização no servidor, Server Components, otimizações e recursos full-stack | React |
+| **React** | Biblioteca | JSX, componentes, hooks, Virtual DOM, ecossistema flexível | HTML e JavaScript |
+| **Angular** | Framework completo | TypeScript, CLI, roteamento, HTTP client, DI, MVC | TypeScript e POO |
+| **Vue** | Framework progressivo | Reatividade, SFC, adoção gradual, curva suave | JavaScript/TypeScript |
+| **Next.js** | Framework baseado em React | Rotas por arquivos, SSR, Server Components, otimizações, full-stack | React |
 
-Não existe uma escolha universalmente melhor. A decisão depende do problema, da equipe e das restrições do projeto.
+A escolha depende de complexidade, curva de aprendizado, desempenho, suporte da comunidade e necessidades do projeto.
 
 ## React
 
-React organiza interfaces em componentes reutilizáveis.
+Biblioteca do Facebook (2013) para interfaces dinâmicas e eficientes. Baseada em componentes e Virtual DOM.
 
-- **JSX:** combina marcação e expressões JavaScript; usa `className`, expressões entre chaves e tags fechadas.
-- **Virtual DOM:** representação usada para calcular e aplicar somente as mudanças necessárias ao DOM real.
-- **useState:** mantém estado local em componentes funcionais.
-- **useEffect:** executa efeitos colaterais, como chamadas de API.
-- **Context API:** compartilha estados menos complexos.
-- **Redux:** alternativa para estados globais mais complexos.
+### Conceitos fundamentais
 
-Estrutura básica vista na aula anterior: `src/index.js` inicia a aplicação e `src/App.js` representa o componente raiz.
+- **JSX:** usa `{}` para expressões JS, `className` em vez de `class`, tags fechadas (`<img />`).
+- **useState:** gerencia estado em componentes funcionais.
+- **useEffect:** lida com efeitos colaterais (ex.: chamadas de API).
+- **Virtual DOM:** cópia em memória do DOM; React compara e aplica apenas diferenças.
+- **Context API:** estados menores/compartilhados; **Redux:** estados globais complexos.
 
 ## Angular
 
-Angular fornece uma solução integrada e usa TypeScript como linguagem principal.
+Framework completo do Google, com TypeScript nativo.
 
-### Criação e execução
+### Destaques
 
-~~~sh
+- Roteamento, HTTP client, injeção de dependência.
+- Arquitetura com componentes, módulos e serviços.
+- Data binding: `[(ngModel)]`, `{{ }}`.
+- Angular CLI para geração e build.
+
+### Criação
+
+```bash
 npm install -g @angular/cli
 ng new meu-app-angular
 cd meu-app-angular
 code .
 ng serve
-~~~
+```
 
-### Elementos centrais
+### Estrutura
 
-- **Componentes:** unem classe TypeScript, template e estilos.
-- **Serviços:** encapsulam lógica reutilizável.
-- **Injeção de dependência:** fornece serviços aos consumidores.
-- **Data binding:** sincroniza dados e interface.
-- **Roteamento:** organiza a navegação entre telas.
-- **Angular CLI:** cria, executa, testa e compila o projeto.
-
-Arquivos como `angular.json` configuram o workspace; `tsconfig*.json` configuram TypeScript; `src/app/` reúne os componentes e serviços; e `main.ts` inicializa a aplicação.
+- `node_modules/`: dependências.
+- `public/`: arquivos estáticos.
+- `src/`: código-fonte (componentes, serviços, módulos).
+- `angular.json`: configuração do workspace/build.
+- `tsconfig*.json`: configurações TypeScript.
+- `src/app/`: componentes principais; `main.ts`: inicializa a aplicação.
 
 ## Vue
 
-Vue pode ser adotado de forma progressiva e usa um sistema de reatividade automático.
+Framework progressivo, com reatividade automática e Single-File Components (`.vue`).
 
-### Criação e execução
+### Criação
 
-~~~sh
+```bash
 npm create vue@latest
 cd meu-projeto-vue
 npm install
 code .
 npm run dev
-~~~
+```
 
 ### Estrutura
 
-- `src/components/`: componentes reutilizáveis;
-- `src/assets/`: imagens, fontes e estilos processados pelo build;
-- `App.vue`: componente raiz;
-- `main.js`: cria e monta a aplicação;
-- `index.html`: contém o ponto onde a SPA é montada;
-- `vite.config.js`: configura o Vite e seus plugins.
-
-Os arquivos `.vue` são **Single-File Components** e podem agrupar template, lógica e estilos de um componente.
+- `src/components/`: componentes reutilizáveis.
+- `src/assets/`: arquivos processados pelo Vite.
+- `App.vue`: componente raiz.
+- `main.js`: monta a aplicação.
+- `index.html`: ponto de montagem da SPA.
+- `vite.config.js`: configuração do Vite.
 
 ## Next.js
 
-Next.js amplia React com recursos de framework, incluindo roteamento, renderização no servidor, componentes de servidor, otimização de imagens e fontes, layouts, APIs e recursos de back-end.
+Framework baseado em React com recursos full-stack.
 
-### Criação e execução
+### Destaques
 
-~~~sh
+- Roteamento baseado em arquivos.
+- Renderização no servidor (SSR) e Server Components.
+- Otimização de imagens e fontes.
+- Layouts, APIs e recursos de backend.
+
+### Criação
+
+```bash
 npx create-next-app@latest meu-projeto
 cd meu-projeto
 code .
 npm run dev
-~~~
+```
 
-Com o App Router, a pasta `app/` concentra páginas e layouts. Um arquivo `page.js` ou `page.tsx` define uma página, enquanto a organização das pastas determina as rotas.
+Com App Router, a pasta `app/` concentra páginas/layouts; `page.js` define páginas e as pastas determinam rotas.
 
-## Estruturas compartilhadas
+## Importando projetos
 
-Apesar das diferenças, os projetos normalmente contêm:
+Projetos open source/templates aceleram o início e mostram boas práticas. Fontes: GitHub, Vercel Templates, CodeSandbox.
 
-| Item | Responsabilidade |
-| --- | --- |
-| `src/` ou `app/` | código-fonte principal |
-| `public/` | arquivos servidos publicamente |
-| `node_modules/` | dependências instaladas localmente |
-| `package.json` | scripts e dependências |
-| arquivo de lock | versões resolvidas das dependências |
-| `.gitignore` | conteúdo que não deve ser versionado |
-| arquivo de configuração | regras de build e da ferramenta |
+Antes de reutilizar:
 
-## Uso de projetos existentes
+1. Verificar a licença.
+2. Ler a documentação.
+3. Identificar framework e versão.
+4. Instalar dependências.
+5. Executar e compreender o código.
+6. Adaptar e registrar a origem.
 
-Projetos open source e templates podem acelerar o início de um trabalho e revelar boas práticas. A aula cita GitHub, Vercel Templates e CodeSandbox como fontes.
-
-Antes de reutilizar um projeto:
-
-1. verifique a licença;
-2. leia a documentação;
-3. identifique framework e versão;
-4. instale as dependências;
-5. execute e compreenda o código;
-6. adapte o projeto e registre a origem.
-
-Para obter um repositório Git:
-
-~~~sh
-git clone URL_DO_REPOSITORIO
-~~~
+```bash
+git clone <url>
+```
 
 ## Atividade
 
-Em grupo, desenvolver páginas funcionais, responsivas e organizadas sobre o mesmo tema usando:
+Desenvolver, em grupo, quatro projetos Web sobre o mesmo tema, usando React, Vue, Angular e Next.js. Cada projeto deve ter página funcional, responsiva e organizada, com componentes e recursos básicos da tecnologia.
 
-1. React;
-2. Vue;
-3. Angular;
-4. Next.js;
-5. uma cópia adaptada de um projeto encontrado em outro repositório.
+Entregas:
 
-Cada projeto deve usar componentes, ser versionado com Git e ter seu próprio repositório no GitHub. O histórico de commits deve demonstrar a evolução do trabalho. Ao final, produzir uma comparação entre as quatro tecnologias.
+1. Projeto React.
+2. Projeto Vue.
+3. Projeto Angular.
+4. Projeto Next.js.
+5. Cópia adaptada de projeto de outro repositório.
 
-### Critérios para a comparação
-
-- processo de criação;
-- organização das pastas;
-- sintaxe dos componentes;
-- gerenciamento de estado;
-- roteamento;
-- experiência de desenvolvimento;
-- curva de aprendizado;
-- build e execução;
-- vantagens e dificuldades encontradas.
+Requisitos: versionar com Git, publicar no GitHub, manter histórico de commits e elaborar comparação entre as quatro tecnologias.
 
 ## Checklist de revisão
 
-- [ ] Consigo diferenciar framework de biblioteca.
-- [ ] Entendo componentes, estado, reatividade e rotas.
-- [ ] Sei criar e executar projetos Angular, Vue e Next.js.
-- [ ] Reconheço os arquivos principais de cada estrutura.
-- [ ] Consigo justificar a escolha de uma tecnologia para um projeto.
-- [ ] Os cinco projetos e a comparação final estão organizados.
+- [ ] Sei diferenciar framework e biblioteca.
+- [ ] Entendo componentização, reatividade, rotas e build.
+- [ ] Sei criar projetos com Angular, Vue e Next.js.
+- [ ] Reconheço estruturas principais de cada tecnologia.
+- [ ] Consigo comparar tecnologias com critérios técnicos.
 
-## Perguntas para estudar
+## Referências
 
-1. Como a inversão de controle diferencia frameworks e bibliotecas?
-2. Por que componentes facilitam manutenção e reutilização?
-3. Quais necessidades favorecem Angular, Vue ou Next.js?
-4. Qual é a relação entre estado e atualização da interface?
-5. O que deve ser verificado antes de adaptar um projeto open source?
+- SOUZA, Natan. *Bootstrap 4*. Casa do Código, 2018.
+- MACHADO, Kheronn Khennedy. *Angular 11 e Firebase*. Casa do Código, 2021.
+- EIS, Diego. *Guia Front-end*. Casa do Código, 2015.
+- GONÇALVES, Edson. *Desenvolvendo aplicações Web com JSP...* Ciência Moderna, 2007.
+- HARTCOPP, Patrícia Ferreira. *Métrica Web*. Contentus, 2020.
+- NIEDERAUER, Juliano. *Desenvolvendo Websites com PHP*. Novatec, 2017.
+- PREECE, J.; ROGERS, Y.; SHARP, H. *Design de Interação*. Bookman, 2013.
+- SOUSA, Roque Fernando Marcos. *Canvas HTML 5*. Brasport, 2014.
